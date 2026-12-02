@@ -1,0 +1,28 @@
+/vendor/
+node_modules/
+.env
+.env.*
+!.env.example
+
+# JWT keys are generated on the host and must never be committed.
+*.pem
+**/keys/
+**/storage/oauth-*.key
+
+# Runtime and measurement scratch
+/storage/*.key
+/bootstrap/cache/*.php
+.phpunit.result.cache
+.phpunit.cache/
+
+# Tooling caches
+/.phpunit.cache
+/harness/**/vendor/
+/harness/results/**
+!/harness/results/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

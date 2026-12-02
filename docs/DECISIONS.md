@@ -1,0 +1,9 @@
+# Decisions
+
+Non-obvious choices that affect the comparison. Add a row when a choice is made. Do not silently diverge from `docs/PROJECT_CONTEXT.md`.
+
+| ID | Date | Decision | Reason | Affects which version |
+| --- | --- | --- | --- | --- |
+| D-001 | 2026-12-03 | Resource envelope: no CPU quotas. The whole Compose stack is pinned with `cpuset: "0,1,2,4,5,6"`. k6 is pinned to cores `3,7` with `taskset`. Memory caps are identical per container in every version: app 384 MB, MySQL 512 MB, nginx/gateway 64 MB. Host is an Intel i7-6700 (4 cores / 8 threads, sibling pairs (0,4) (1,5) (2,6) (3,7), 16 GB RAM). v3 has more containers, so its total memory and its aggregate CPU time can be larger; report per-container figures and the total (H6). | Fractional CPU quotas throttle and the stalls compound across v3's extra network hops, which would confound H2. Pinning keeps the system under test on six logical CPUs and leaves one physical core (threads 3 and 7) for the load generator. Equal memory caps keep the per-process limit a controlled variable even though v3's total is larger. | v1, v2, v3 |
+| D-002 | 2026-12-03 | Publish the system only on `127.0.0.1:8088`. | Host nginx already binds port 80 and another process binds 8080. Binding to loopback avoids exposing JWT-backed endpoints on a public interface during measurement. | v1, v2, v3 |
+| D-003 | 2026-12-03 | The harness runs in a `php:8.4-cli` container. The host PHP 8.3 install is outside the experiment. | Product code is PHP 8.4 because Laravel 13 requires PHP >= 8.3, and PHP 8.2 reaches end of security support on 31 Dec 2026. Running the generator and contract tests on the same PHP major/minor as the apps keeps hashing and runtime behaviour aligned. The host interpreter is not part of the measured system. | harness (all versions) |

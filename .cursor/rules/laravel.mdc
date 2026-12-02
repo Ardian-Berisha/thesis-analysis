@@ -1,0 +1,11 @@
+---
+description: PHP and Laravel style for the thesis apps
+globs: ["**/*.php"]
+alwaysApply: false
+---
+
+Follow PSR-12. Every PHP file declares `strict_types=1`.
+
+Controllers stay thin: validate the request, call one service, shape the response.
+
+In v2 and v3, domain classes must not call Laravel facades. Pass collaborators in through the constructor.

@@ -1,0 +1,12 @@
+---
+description: Thesis experiment invariants
+alwaysApply: true
+---
+
+Measurement instrument, not a product. Order is fixed: v1 layered monolith, v2 modular monolith, v3 microservices. Read docs/PROJECT_CONTEXT.md and docs/DECISIONS.md before editing.
+
+Never change the external API between versions. Never add features. Never optimise one version unless the same change is applied to all.
+
+No CPU quotas. Pin the stack with cpuset "0,1,2,4,5,6". Run k6 on cores 3,7. Memory caps: app 384 MB, MySQL 512 MB, nginx/gateway 64 MB. Publish only 127.0.0.1:8088.
+
+Record every non-obvious decision in docs/DECISIONS.md with the date and the reason.
