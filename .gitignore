@@ -18,6 +18,11 @@ node_modules/
 # Tooling caches
 /.phpunit.cache
 /harness/**/vendor/
+/harness/**/.phpunit.cache
+
+# Generated dataset. Regenerate with harness/data/generate.php.
+/harness/data/out/*
+!/harness/data/out/.gitkeep
 /harness/results/**
 !/harness/results/.gitkeep
 
