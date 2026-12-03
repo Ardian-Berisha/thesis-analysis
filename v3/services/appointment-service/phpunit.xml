@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_KEY" value="base64:oyqJLKqgWyQwb8P9WwL/Mf5Sh+7v2FjsmvJFkaa5Kx8=" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="12" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_PORT" value="3306" force="true"/>
+        <env name="DB_DATABASE" value="testing" force="true"/>
+        <env name="DB_USERNAME" value="thesis" force="true"/>
+        <env name="DB_PASSWORD" value="thesis" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="PATIENT_SERVICE_URL" value="http://patient-service" force="true"/>
+        <env name="DOCTOR_SERVICE_URL" value="http://doctor-service" force="true"/>
+        <env name="NOTIFICATION_SERVICE_URL" value="http://notification-service" force="true"/>
+        <env name="BOOKING_FAULT_BETWEEN_STEPS" value="none" force="true"/>
+        <env name="BOOKING_FAULT_NO_COMPENSATION" value="0" force="true"/>
+    </php>
+</phpunit>

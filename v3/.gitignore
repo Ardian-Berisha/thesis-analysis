@@ -1,0 +1,9 @@
+vendor/
+.env
+.env.*
+!.env.example
+*.pem
+docker/keys/
+**/keys/
+.phpunit.result.cache
+.phpunit.cache/

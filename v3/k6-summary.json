@@ -1,0 +1,10 @@
+{
+  "profile": "low",
+  "rate_per_s": 5,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "reqs_per_s": null,
+  "error_rate": null,
+  "dropped_iterations": 1
+}
