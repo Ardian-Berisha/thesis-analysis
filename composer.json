@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "thesis/layered",
     "type": "project",
-    "description": "v1 layered monolith for the healthcare architecture comparison.",
+    "description": "v2 modular monolith for the healthcare architecture comparison.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
@@ -23,6 +23,7 @@
     "autoload": {
         "psr-4": {
             "App\\": "app/",
+            "Src\\": "src/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }

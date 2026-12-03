@@ -1,0 +1,146 @@
+# Paths use the process working directory, not the directory of this file.
+# Run from the repository root.
+# Public is the module Contracts namespace. Internal is everything else in that module.
+# Allowed: Internal -> own Public, anyone -> another module's Public, anyone -> Shared.
+# Forbidden: anyone -> another module's Internal.
+
+deptrac:
+  paths:
+    - '%currentWorkingDirectory%/src'
+  layers:
+    - name: Shared
+      collectors:
+        - type: classLike
+          value: '^Src\\Shared\\'
+    - name: AuthPublic
+      collectors:
+        - type: classLike
+          value: '^Src\\Modules\\Auth\\Contracts\\'
+    - name: PatientPublic
+      collectors:
+        - type: classLike
+          value: '^Src\\Modules\\Patient\\Contracts\\'
+    - name: DoctorPublic
+      collectors:
+        - type: classLike
+          value: '^Src\\Modules\\Doctor\\Contracts\\'
+    - name: AppointmentPublic
+      collectors:
+        - type: classLike
+          value: '^Src\\Modules\\Appointment\\Contracts\\'
+    - name: NotificationPublic
+      collectors:
+        - type: classLike
+          value: '^Src\\Modules\\Notification\\Contracts\\'
+    - name: AuthInternal
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\Modules\\Auth\\'
+          must_not:
+            - type: layer
+              value: AuthPublic
+    - name: PatientInternal
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\Modules\\Patient\\'
+          must_not:
+            - type: layer
+              value: PatientPublic
+    - name: DoctorInternal
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\Modules\\Doctor\\'
+          must_not:
+            - type: layer
+              value: DoctorPublic
+    - name: AppointmentInternal
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\Modules\\Appointment\\'
+          must_not:
+            - type: layer
+              value: AppointmentPublic
+    - name: NotificationInternal
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\Modules\\Notification\\'
+          must_not:
+            - type: layer
+              value: NotificationPublic
+  ruleset:
+    Shared: []
+    AuthPublic:
+      - PatientPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    PatientPublic:
+      - AuthPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    DoctorPublic:
+      - AuthPublic
+      - PatientPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    AppointmentPublic:
+      - AuthPublic
+      - PatientPublic
+      - DoctorPublic
+      - NotificationPublic
+      - Shared
+    NotificationPublic:
+      - AuthPublic
+      - PatientPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - Shared
+    AuthInternal:
+      - AuthPublic
+      - PatientPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    PatientInternal:
+      - PatientPublic
+      - AuthPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    DoctorInternal:
+      - DoctorPublic
+      - AuthPublic
+      - PatientPublic
+      - AppointmentPublic
+      - NotificationPublic
+      - Shared
+    AppointmentInternal:
+      - AppointmentPublic
+      - AuthPublic
+      - PatientPublic
+      - DoctorPublic
+      - NotificationPublic
+      - Shared
+    NotificationInternal:
+      - NotificationPublic
+      - AuthPublic
+      - PatientPublic
+      - DoctorPublic
+      - AppointmentPublic
+      - Shared

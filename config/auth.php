@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use Src\Modules\Auth\Infrastructure\UserModel as User;
 
 return [
 

@@ -14,6 +14,8 @@ node_modules/
 /bootstrap/cache/*.php
 .phpunit.result.cache
 .phpunit.cache/
+.deptrac.cache
+deptrac.cache
 
 # Tooling caches
 /.phpunit.cache

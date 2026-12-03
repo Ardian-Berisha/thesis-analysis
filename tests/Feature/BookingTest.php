@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Services\AppointmentService;
-use App\Support\ApiException;
-use App\Support\BookingStepFault;
+use Src\Modules\Appointment\Application\BookAppointment;
+use Src\Modules\Appointment\Application\BookingStepFault;
+use Src\Shared\ApiException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -30,7 +30,7 @@ final class BookingTest extends TestCase
 
     public function test_booking_reserves_slot_stores_appointment_and_writes_notification(): void
     {
-        $result = app(AppointmentService::class)->book(1, 1, 1);
+        $result = app(BookAppointment::class)->book(1, 1, 1);
 
         $this->assertSame(
             ['id', 'patient_id', 'doctor_id', 'slot_id', 'status'],
@@ -50,7 +50,7 @@ final class BookingTest extends TestCase
 
     public function test_second_booking_of_the_same_slot_conflicts(): void
     {
-        $service = app(AppointmentService::class);
+        $service = app(BookAppointment::class);
         $service->book(1, 1, 1);
 
         try {
@@ -72,7 +72,7 @@ final class BookingTest extends TestCase
         $_SERVER['BOOKING_FAULT_BETWEEN_STEPS'] = 'throw';
 
         try {
-            app(AppointmentService::class)->book(1, 1, 1);
+            app(BookAppointment::class)->book(1, 1, 1);
             $this->fail('The booking fault must throw before the appointment is stored.');
         } catch (BookingStepFault) {
         }

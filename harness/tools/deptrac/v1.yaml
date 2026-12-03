@@ -1,0 +1,47 @@
+# Paths use the process working directory, not the directory of this file.
+# Measure v1 from a worktree of tag v1.0 (the layered App\ tree).
+# The violation count is the number of dependencies between different domains.
+# Shared is not a domain: ApiException, FaultFlags, and the empty base Controller.
+
+deptrac:
+  paths:
+    - '%currentWorkingDirectory%/app'
+  layers:
+    - name: Shared
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\Support\\(ApiException|FaultFlags)$#'
+        - type: classNameRegex
+          value: '#^App\\Http\\Controllers\\Controller$#'
+    - name: Auth
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Http\\Requests|Http\\Middleware|Services|Repositories|Models|Support)\\.*(Auth|Jwt|User|Login)#'
+    - name: Patient
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Http\\Requests|Http\\Middleware|Services|Repositories|Models|Support)\\.*Patient#'
+    - name: Doctor
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Http\\Requests|Http\\Middleware|Services|Repositories|Models|Support)\\.*(Doctor|Slot|Schedule)#'
+    - name: Appointment
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Http\\Requests|Http\\Middleware|Services|Repositories|Models|Support)\\.*(Appointment|Booking)#'
+    - name: Notification
+      collectors:
+        - type: classNameRegex
+          value: '#^App\\(Http\\Controllers|Http\\Requests|Http\\Middleware|Services|Repositories|Models|Support)\\.*Notification#'
+  ruleset:
+    Shared: []
+    Auth:
+      - Shared
+    Patient:
+      - Shared
+    Doctor:
+      - Shared
+    Appointment:
+      - Shared
+    Notification:
+      - Shared
