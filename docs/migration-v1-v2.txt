@@ -1,0 +1,74 @@
+2	0	.gitignore
+0	9	app/Http/Controllers/Controller.php
+0	16	app/Http/Controllers/PatientController.php
+0	15	app/Repositories/PatientRepository.php
+0	33	app/Repositories/SlotRepository.php
+0	15	app/Repositories/UserRepository.php
+2	5	bootstrap/app.php
+12	0	bootstrap/providers.php
+2	1	composer.json
+1	1	config/auth.php
+0	87	database/migrations/2026_12_03_000000_create_domain_tables.php
+1	0	phpunit.xml
+1	15	routes/api.php
+23	26	app/Services/AppointmentService.php => src/Modules/Appointment/Application/BookAppointment.php
+2	2	{app/Support => src/Modules/Appointment/Application}/BookingStepFault.php
+23	0	src/Modules/Appointment/AppointmentServiceProvider.php
+0	0	src/Modules/Appointment/Contracts/.gitkeep
+10	0	src/Modules/Appointment/Domain/AppointmentRepository.php
+30	0	src/Modules/Appointment/Domain/BookedAppointment.php
+4	5	{app/Http/Controllers => src/Modules/Appointment/Http}/AppointmentController.php
+1	1	{app/Http/Requests => src/Modules/Appointment/Http}/BookAppointmentRequest.php
+10	0	src/Modules/Appointment/Http/routes.php
+2	2	app/Models/Appointment.php => src/Modules/Appointment/Infrastructure/AppointmentModel.php
+4	4	app/Repositories/AppointmentRepository.php => src/Modules/Appointment/Infrastructure/EloquentAppointmentRepository.php
+32	0	src/Modules/Appointment/Infrastructure/migrations/2026_12_03_000005_create_appointments_table.php
+8	7	app/Services/AuthService.php => src/Modules/Auth/Application/AuthenticateUser.php
+28	0	src/Modules/Auth/AuthServiceProvider.php
+0	0	src/Modules/Auth/Contracts/.gitkeep
+12	0	src/Modules/Auth/Domain/TokenIssuer.php
+15	0	src/Modules/Auth/Domain/User.php
+10	0	src/Modules/Auth/Domain/UserRepository.php
+4	5	{app/Http/Controllers => src/Modules/Auth/Http}/AuthController.php
+1	1	{app/Http/Requests => src/Modules/Auth/Http}/LoginRequest.php
+5	5	{app/Http/Middleware => src/Modules/Auth/Http}/VerifyJwt.php
+10	0	src/Modules/Auth/Http/routes.php
+25	0	src/Modules/Auth/Infrastructure/EloquentUserRepository.php
+3	2	app/Services/JwtService.php => src/Modules/Auth/Infrastructure/JwtTokenIssuer.php
+2	2	app/Models/User.php => src/Modules/Auth/Infrastructure/UserModel.php
+26	0	src/Modules/Auth/Infrastructure/migrations/2026_12_03_000001_create_users_table.php
+13	16	app/Services/ScheduleService.php => src/Modules/Doctor/Application/ListDoctorSchedule.php
+12	0	src/Modules/Doctor/Contracts/DoctorSlotReservation.php
+15	0	src/Modules/Doctor/Contracts/LockedSlot.php
+25	0	src/Modules/Doctor/DoctorServiceProvider.php
+13	0	src/Modules/Doctor/Domain/ScheduleRepository.php
+16	0	src/Modules/Doctor/Domain/Slot.php
+4	5	{app/Http/Controllers => src/Modules/Doctor/Http}/ScheduleController.php
+1	1	{app/Http/Requests => src/Modules/Doctor/Http}/ScheduleRequest.php
+10	0	src/Modules/Doctor/Http/routes.php
+2	2	app/Models/Doctor.php => src/Modules/Doctor/Infrastructure/DoctorModel.php
+56	0	src/Modules/Doctor/Infrastructure/EloquentSlotRepository.php
+2	2	app/Models/Slot.php => src/Modules/Doctor/Infrastructure/SlotModel.php
+28	0	src/Modules/Doctor/Infrastructure/migrations/2026_12_03_000003_create_doctors_table.php
+30	0	src/Modules/Doctor/Infrastructure/migrations/2026_12_03_000004_create_slots_table.php
+5	4	app/Services/NotificationService.php => src/Modules/Notification/Application/SendAppointmentNotification.php
+10	0	src/Modules/Notification/Contracts/AppointmentNotifier.php
+10	0	src/Modules/Notification/Domain/NotificationRepository.php
+0	0	src/Modules/Notification/Http/.gitkeep
+4	4	app/Repositories/NotificationRepository.php => src/Modules/Notification/Infrastructure/EloquentNotificationRepository.php
+2	2	app/Models/Notification.php => src/Modules/Notification/Infrastructure/NotificationModel.php
+27	0	src/Modules/Notification/Infrastructure/migrations/2026_12_03_000006_create_notifications_table.php
+25	0	src/Modules/Notification/NotificationServiceProvider.php
+9	9	app/Services/PatientService.php => src/Modules/Patient/Application/FindPatient.php
+10	0	src/Modules/Patient/Contracts/PatientLookup.php
+17	0	src/Modules/Patient/Domain/Patient.php
+10	0	src/Modules/Patient/Domain/PatientRepository.php
+16	0	src/Modules/Patient/Http/PatientController.php
+10	0	src/Modules/Patient/Http/routes.php
+33	0	src/Modules/Patient/Infrastructure/EloquentPatientRepository.php
+2	2	app/Models/Patient.php => src/Modules/Patient/Infrastructure/PatientModel.php
+29	0	src/Modules/Patient/Infrastructure/migrations/2026_12_03_000002_create_patients_table.php
+25	0	src/Modules/Patient/PatientServiceProvider.php
+1	1	{app/Support => src/Shared}/ApiException.php
+1	1	{app/Support => src/Shared}/FaultFlags.php
+6	6	tests/Feature/BookingTest.php
