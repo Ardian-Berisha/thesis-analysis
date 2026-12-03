@@ -1,0 +1,85 @@
+services:
+  nginx:
+    image: nginx:alpine
+    cpuset: "0,1,2,4,5,6"
+    mem_limit: 64m
+    memswap_limit: 64m
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./public:/var/www/html/public:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/up || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build: .
+    cpuset: "0,1,2,4,5,6"
+    mem_limit: 384m
+    memswap_limit: 384m
+    environment:
+      APP_NAME: thesis
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: base64:oyqJLKqgWyQwb8P9WwL/Mf5Sh+7v2FjsmvJFkaa5Kx8=
+      APP_URL: http://127.0.0.1:8088
+      BCRYPT_ROUNDS: "12"
+      LOG_CHANNEL: stack
+      LOG_LEVEL: error
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: thesis
+      DB_USERNAME: thesis
+      DB_PASSWORD: thesis
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      CACHE_STORE: array
+      JWT_PRIVATE_KEY: /var/www/keys/private.pem
+      JWT_PUBLIC_KEY: /var/www/keys/public.pem
+      BENCHMARK_CSV_DIR: /var/www/csv
+      NOTIF_FAULT: none
+      BOOKING_FAULT_BETWEEN_STEPS: none
+    volumes:
+      - ./docker/keys:/var/www/keys:ro
+      - ./harness/data/out:/var/www/csv:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+  mysql:
+    image: mysql:8.0
+    cpuset: "0,1,2,4,5,6"
+    mem_limit: 512m
+    memswap_limit: 512m
+    environment:
+      MYSQL_DATABASE: thesis
+      MYSQL_USER: thesis
+      MYSQL_PASSWORD: thesis
+      MYSQL_ROOT_PASSWORD: thesis
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql.cnf:/etc/mysql/conf.d/thesis.cnf:ro
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uthesis", "-pthesis"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mysql_data:

@@ -26,6 +26,17 @@ node_modules/
 /harness/results/**
 !/harness/results/.gitkeep
 
+# Laravel runtime
+/public/build
+/public/hot
+/public/storage
+/storage/pail
+/auth.json
+Homestead.json
+Homestead.yaml
+.phpactor.json
+Thumbs.db
+
 # OS / editor
 .DS_Store
 .idea/
